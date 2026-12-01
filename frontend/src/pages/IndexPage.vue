@@ -46,7 +46,14 @@
       {{ apiError }}
     </q-banner>
     <q-list v-else-if="apiData" bordered separator class="q-mt-sm">
-      <q-item v-for="(item, key) in apiData" :key="key">
+      <q-item>
+        <q-item-section>
+          <q-item-label>{{ apiData.mataData.title }}</q-item-label>
+          <q-item-label caption>{{ apiData.mataData.detail.code }}</q-item-label>
+          <q-item-label caption>{{ apiData.mataData.detail.name }}</q-item-label>
+        </q-item-section>
+      </q-item>
+      <q-item v-for="item in [apiData.git, apiData.docker]" :key="item.title">
         <q-item-section>
           <q-item-label>{{ item.title }}</q-item-label>
           <q-item-label caption>{{ item.detail }}</q-item-label>
@@ -156,8 +163,24 @@ const dockerComposeCommands = [
   }
 
 ]
-
-const apiData = ref(null)
+interface ApiResponse {
+  mataData: {
+    title: string
+    detail: {
+      code: string
+      name: string
+    }
+  }
+  git: {
+    title: string
+    detail: string
+  }
+  docker: {
+    title: string
+    detail: string
+  }
+}
+const apiData = ref(<ApiResponse | null>(null))
 const loading = ref(false)
 const apiError = ref('')
 
@@ -166,7 +189,7 @@ async function fetchData() {
   apiError.value = ''
 
   try {
-    const { data } = await axios.get('/api/demo', { timeout: 5000 })
+    const { data } = await axios.get<ApiResponse>('/api/demo', { timeout: 5000 })
     apiData.value = data
   } catch {
     apiError.value = 'โหลดข้อมูลจาก Express API ไม่สำเร็จ ลองกดโหลดข้อมูลใหม่'

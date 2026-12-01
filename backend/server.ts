@@ -15,13 +15,17 @@ app.get('/api/demo', async (_req, res, next) => {
   try {
     await appendFile(accessLog, `${new Date().toISOString()} GET /api/demo\n`)
     res.json({
+      mataData: {
+        title: 'Lab1.2 homework',
+        detail:{code:'6704101308',name:'ก่ำ ลลุคำ'}
+      },
       git: {
         title: 'Advanced Git Workflow',
-        detail: 'ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request',
+        detail: 'ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request: ก่ำ ลลุคำ',
       },
       docker: {
         title: 'Advanced Docker',
-        detail: 'ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose',
+        detail: 'ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose: 6704101308',
       },
     })
   } catch (error) {
